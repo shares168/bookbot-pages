@@ -141,6 +141,17 @@ async function init() {
   } catch (e) { /* 存储不可用时走全量兜底 */ }
 
   if (!record) {
+    // 先用 first.json（前 100 条，几十 KB）快速命中，避免直链一进来就等整包
+    try {
+      const res = await fetch('./data/first.json', { cache: 'no-cache' });
+      if (res.ok) {
+        const rows = decodeBooks(await res.json());
+        record = rows.find(r => String(r.ss_id) === String(id)) || null;
+      }
+    } catch (e) { /* 忽略，继续走全量兜底 */ }
+  }
+
+  if (!record) {
     try {
       const res = await fetch('./data/all.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`data/all.json HTTP ${res.status}`);
