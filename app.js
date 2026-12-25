@@ -152,9 +152,7 @@ function setTotal(total) {
 }
 
 async function fetchAllRows() {
-  const res = await fetch('./data/all.json', { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`data/all.json HTTP ${res.status}`);
-  return decodeBooks(await res.json());
+  return decodeBooks(await fetchBooksPayload('all'));
 }
 
 // 后台静默下载全量数据；成功后无缝替换前 100 条，不重置搜索词与已加载条数
@@ -219,9 +217,7 @@ function bindEvents() {
 async function init() {
   bindEvents();
   try {
-    const res = await fetch('./data/first.json', { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`data/first.json HTTP ${res.status}`);
-    const payload = await res.json();
+    const payload = await fetchBooksPayload('first');
     const rows = decodeBooks(payload);
 
     state.rows = rows;
