@@ -144,7 +144,7 @@ async function init() {
     try {
       const res = await fetch('./data/all.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`data/all.json HTTP ${res.status}`);
-      const rows = await res.json();
+      const rows = decodeBooks(await res.json());
       record = rows.find(r => String(r.ss_id) === String(id)) || null;
     } catch (err) {
       showNotFound('加载失败：' + err.message);

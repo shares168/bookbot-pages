@@ -117,7 +117,7 @@ async function init() {
   try {
     const res = await fetch('./data/all.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(`data/all.json HTTP ${res.status}`);
-    state.rows = await res.json();
+    state.rows = decodeBooks(await res.json());
 
     $('stat-total').textContent = state.rows.length.toLocaleString('zh-CN');
     render();
